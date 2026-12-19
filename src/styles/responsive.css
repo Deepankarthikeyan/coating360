@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   Site-wide responsive layout system
+   Layout, spacing, alignment, and overflow fixes only — no branding changes.
+   ========================================================================== */
+
+:root {
+	--section-spacing-desktop: 80px;
+	--section-spacing-tablet: 60px;
+	--section-spacing-mobile: 20px;
+	--section-space: var(--section-spacing-desktop);
+	--section-space-mobile: var(--section-spacing-tablet);
+	--container-inline-padding: clamp(20px, 3vw, 48px);
+	--container-max-width: 1320px;
+	--hero-title-size: clamp(2rem, 4.2vw + 0.75rem, 4.375rem);
+	--sec-title-size: clamp(1.625rem, 2.4vw + 0.75rem, 3rem);
+	--sub-title-size: clamp(0.75rem, 0.5vw + 0.65rem, 0.875rem);
+	--body-text-size: clamp(0.9375rem, 0.25vw + 0.875rem, 1.125rem);
+}
+
+@media (max-width: 991px) {
+	:root {
+		--section-space: var(--section-spacing-tablet);
+		--section-space-mobile: var(--section-spacing-mobile);
+		--container-inline-padding: clamp(18px, 2.5vw, 32px);
+	}
+}
+
+@media (max-width: 767px) {
+	:root {
+		--section-space: var(--section-spacing-mobile);
+		--container-inline-padding: clamp(16px, 4vw, 20px);
+		--section-title-space: 36px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Global foundations
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	overflow-x: clip;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	overflow-x: clip;
+	max-width: 100%;
+}
+
+img,
+picture,
+video,
+svg {
+	max-width: 100%;
+	height: auto;
+}
+
+.home-one-page {
+	overflow-x: clip;
+}
+
+.container,
+.container-fluid {
+	width: 100%;
+	max-width: 100%;
+	padding-left: var(--container-inline-padding);
+	padding-right: var(--container-inline-padding);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+@media (min-width: 1400px) {
+	.container {
+		max-width: var(--container-max-width);
+	}
+}
+
+.row {
+	--bs-gutter-x: clamp(16px, 2vw, 30px);
+}
+
+/* Prevent decorative / animated shapes from causing horizontal scroll */
+.shape-mockup-wrap,
+.header-decoration,
+.footer-wrapper {
+	max-width: 100%;
+}
+
+.shape-mockup,
+.section-animation-shape1-1,
+.section-animation-shape1-2,
+.hero-bg-shape1-1,
+.hero-bg-shape1-2 {
+	max-width: 100%;
+	pointer-events: none;
+}
+
+body.disable-scroll {
+	overflow: hidden;
+	position: fixed;
+	width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive typography
+   -------------------------------------------------------------------------- */
+
+.hero-title {
+	font-size: var(--hero-title-size);
+}
+
+.sec-title {
+	font-size: var(--sec-title-size);
+	line-height: 1.15;
+}
+
+.sub-title {
+	font-size: var(--sub-title-size);
+}
+
+.hero-text,
+.sec-text,
+.about-text,
+.service-card_text,
+.wcu-card-text,
+.process-card-text,
+.blog-text,
+.widget p,
+.footer-text,
+.contact-text {
+	font-size: var(--body-text-size);
+}
+
+.btn {
+	padding: clamp(12px, 1.5vw, 16px) clamp(18px, 2vw, 28px);
+	font-size: clamp(0.8125rem, 0.2vw + 0.75rem, 0.9375rem);
+	white-space: normal;
+	text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Header — desktop / tablet / mobile
+   -------------------------------------------------------------------------- */
+
+/* Header uses theme container gutters — not the global responsive padding */
+.header-layout1 .header-top .container,
+.header-layout1 .menu-area > .container {
+	padding-left: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+	padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+@media (min-width: 992px) {
+	.header-layout1 .menu-area {
+		display: flex;
+		align-items: stretch;
+		min-height: 64px;
+	}
+
+	.header-layout1 .menu-area > .container {
+		flex: 1 1 auto;
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+
+	.header-layout1 .menu-area > .container > .row {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		margin: 0;
+	}
+
+	.header-layout1 .main-menu {
+		display: flex;
+		align-items: center;
+		margin-left: 0;
+	}
+
+	.header-layout1 .main-menu > ul {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+	}
+
+	.header-layout1 .main-menu > ul > li > a {
+		display: inline-flex;
+		align-items: center;
+		padding: 20px 14px;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.header-layout1 .header-button {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		gap: 16px;
+		margin-right: 0;
+	}
+
+	.header-layout1 .header-button .simple-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: auto;
+		padding-right: 20px;
+	}
+
+	.header-layout1 .header-top .row {
+		align-items: center;
+	}
+
+	.header-layout1 .header-top .header-top-left,
+	.header-layout1 .header-top .header-top-right {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.header-layout1 .header-top .header-links ul {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+		margin: 0;
+	}
+
+	/* Reserve space for the phone callout so it never overlaps nav/buttons */
+	.header-layout1 .navbar-right-desc {
+		display: flex;
+		align-items: center;
+		flex-wrap: nowrap;
+		top: 0;
+		height: 100%;
+		max-width: min(340px, 34vw);
+		padding: 0 clamp(16px, 2vw, 28px);
+		box-sizing: border-box;
+	}
+
+	.header-layout1 .navbar-right-desc .icon-btn {
+		flex-shrink: 0;
+	}
+
+	.header-layout1 .navbar-right-desc .navbar-right-desc-details {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.header-layout1 .navbar-right-desc .navbar-right-desc-details .title {
+		white-space: nowrap;
+		margin-bottom: 2px;
+	}
+
+	.header-layout1 .navbar-right-desc .navbar-right-desc-details .link {
+		font-size: clamp(15px, 1.35vw, 22px);
+		line-height: 1.15;
+		white-space: nowrap;
+		word-break: normal;
+	}
+
+	.header-layout1 .menu-area > .container {
+		padding-right: min(350px, 35vw);
+	}
+}
+
+/* Large desktop: show logo panel + CTA with correct offsets */
+@media (min-width: 1400px) {
+	.header-layout1 .header-navbar-logo {
+		display: flex;
+		align-items: center;
+		top: 0;
+		bottom: 0;
+		height: 100%;
+		margin-top: 0;
+		padding-top: 4px;
+		padding-bottom: 4px;
+	}
+
+	.header-layout1 .header-navbar-logo a {
+		display: flex;
+		align-items: center;
+	}
+
+	.header-layout1 .header-navbar-logo img {
+		height: 72px;
+		max-height: 72px;
+		max-width: 380px;
+	}
+
+	.header-layout1 .menu-area .logo-bg {
+		top: 0;
+		height: 100%;
+	}
+
+	.header-layout1 .main-menu {
+		margin-left: clamp(200px, 16vw, 245px);
+	}
+
+	.header-layout1 .header-top .header-top-left {
+		padding-left: clamp(200px, 16vw, 245px);
+	}
+
+	.header-layout1 .menu-area > .container {
+		padding-right: min(360px, 34vw);
+	}
+}
+
+@media (min-width: 1501px) {
+	.header-layout1 .header-button .btn {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.header-layout1 .header-button {
+		margin-right: clamp(220px, 18vw, 270px);
+	}
+}
+
+/* Medium desktop: logo in-row, hide CTA to avoid phone-block overlap */
+@media (min-width: 992px) and (max-width: 1500px) {
+	.header-layout1 .header-button .btn {
+		display: none;
+	}
+
+	.header-layout1 .header-button {
+		margin-right: 0;
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+	.header-layout1 .main-menu > ul > li > a {
+		font-size: 13px;
+		padding: 24px 10px;
+	}
+
+	.header-layout1 .menu-area > .container {
+		padding-right: min(300px, 34vw);
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1366px) {
+	.header-layout1 .navbar-right-desc {
+		padding: 0 14px;
+		max-width: min(300px, 34vw);
+	}
+
+	.header-layout1 .navbar-right-desc .icon-btn {
+		width: 42px;
+		height: 42px;
+		flex-shrink: 0;
+	}
+
+	.header-layout1 .navbar-right-desc .title {
+		font-size: 12px;
+	}
+
+	.header-layout1 .navbar-right-desc .link {
+		font-size: 15px;
+	}
+}
+
+/* Mobile header — grid layout keeps logo and menu button aligned */
+@media (max-width: 991px) {
+	.header-layout1 .menu-area > .container {
+		flex: 1 1 auto;
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Mobile menu & sidebar
+   -------------------------------------------------------------------------- */
+
+.mobile-menu-wrapper {
+	width: 100%;
+	max-width: 100%;
+}
+
+.mobile-menu-wrapper .mobile-menu-area {
+	display: flex;
+	flex-direction: column;
+	max-width: min(320px, 88vw);
+	height: 100%;
+	max-height: 100dvh;
+	overflow: hidden;
+}
+
+.mobile-menu-wrapper .mobile-logo {
+	flex-shrink: 0;
+	padding: 12px 16px;
+	gap: 12px;
+	min-height: var(--header-mobile-height, 72px);
+}
+
+.mobile-menu-wrapper .mobile-menu {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	max-height: none;
+	margin-top: 12px;
+	padding-bottom: 24px;
+	-webkit-overflow-scrolling: touch;
+}
+
+.mobile-menu-wrapper .menu-toggle {
+	position: static;
+	right: auto;
+	top: auto;
+	flex-shrink: 0;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 10px 12px;
+}
+
+.sidemenu-wrapper .sidemenu-content {
+	width: min(450px, calc(100vw - 24px));
+	max-width: 100%;
+	padding: clamp(72px, 12vw, 80px) clamp(16px, 4vw, 30px) 32px;
+	height: 100%;
+	max-height: 100dvh;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.sidemenu-wrapper .closeButton {
+	top: 16px;
+	right: 16px;
+	z-index: 2;
+}
+
+.sidemenu-wrapper .widget-about .about-text,
+.sidemenu-wrapper .widget-about .footer-text,
+.sidemenu-wrapper .widget-about .contact-text {
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+.sidemenu-wrapper .recent-post-wrap {
+	max-width: 100%;
+}
+
+.sidemenu-wrapper .recent-post .post-title a {
+	word-break: break-word;
+}
+
+/* Hidden sidebar must not expand page width */
+.sidemenu-wrapper {
+	overflow: hidden;
+	max-width: 100%;
+	clip-path: inset(0);
+}
+
+.sidemenu-wrapper:not(.show) .sidemenu-content {
+	visibility: hidden;
+	pointer-events: none;
+	right: auto !important;
+	left: 100vw;
+}
+
+.sidemenu-wrapper.show .sidemenu-content {
+	left: auto;
+	right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Hero / banner — service slides with left image and right content
+   -------------------------------------------------------------------------- */
+
+.hero-wrapper.hero-1 {
+	overflow: initial;
+}
+
+.hero-slider1 .slick-slide > div,
+.hero-slider1 .hero-slide {
+	position: relative;
+}
+
+/* Keep thumb positioned against the full slide, not the inner row */
+.hero-slider1 .hero-slide > .container > .row {
+	position: static;
+}
+
+@media (min-width: 992px) {
+	.hero-wrapper.hero-1 {
+		margin-bottom: 557px;
+	}
+
+	.hero-wrapper.hero-1 .hero-experience-wrap {
+		transform: translateY(200px);
+	}
+
+	.hero-slider1 .hero-thumb {
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 50vw;
+		max-width: none;
+		height: calc(100% - 150px);
+		z-index: 2;
+	}
+
+	.hero-slider1 .hero-thumb img {
+		width: 100%;
+		height: 100%;
+		min-height: 100%;
+		object-fit: cover;
+		object-position: center center;
+		display: block;
+	}
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+	.hero-wrapper.hero-1 {
+		margin-bottom: 400px;
+	}
+}
+
+/* Fixed mobile header offset */
+@media (max-width: 991px) {
+	.hero-wrapper {
+		padding-top: var(--header-mobile-height);
+	}
+
+	.hero-wrapper.hero-1 .hero-experience-wrap {
+		margin-top: 200px;
+	}
+}
+
+/* Small mobile refinements without changing Construz layout flow */
+@media (max-width: 767px) {
+	.hero-wrapper {
+		min-height: auto;
+		padding-bottom: 20px;
+	}
+
+	.hero-wrapper.hero-1 .hero-experience-wrap {
+		margin-top: 24px;
+	}
+
+	.hero-wrapper .hero-experience-wrap .hero-experience-counter {
+		font-size: clamp(3rem, 14vw, 4.5rem);
+	}
+
+	.hero-wrapper .hero-experience-wrap .media .link-btn {
+		word-break: break-word;
+	}
+
+	.hero-wrapper .hero-shape1-1,
+	.hero-wrapper .section-animation-shape1-1,
+	.hero-wrapper .section-animation-shape1-2 {
+		display: none;
+	}
+}
+
+@media (max-width: 575px) {
+	.hero-wrapper .hero-style1 {
+		padding-top: 16px;
+	}
+
+	.hero-wrapper .hero-title {
+		font-size: 34px;
+		line-height: 1.08;
+	}
+
+	.hero-wrapper .hero-text {
+		font-size: 14px;
+		line-height: 1.55;
+	}
+
+	.hero-wrapper .hero-experience-wrap {
+		width: calc(100% - 32px);
+		padding: 24px 20px 20px;
+	}
+}
+
+.hero-service-slide > .container > .hero-service-layout {
+	min-height: 600px;
+	align-items: center;
+}
+
+.hero-service-image-column,
+.hero-service-content-column {
+	position: relative;
+	z-index: 4;
+}
+
+.hero-services-slider .hero-thumb {
+	position: relative;
+	top: auto;
+	right: auto;
+	width: 100%;
+	max-width: none;
+	height: clamp(260px, 33vw, 440px);
+	border: 0;
+	overflow: hidden;
+}
+
+.hero-services-slider .hero-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	object-fit: cover;
+	object-position: center;
+}
+
+.hero-services-slider .hero-style1 {
+	padding: 72px clamp(0px, 3vw, 48px);
+}
+
+.hero-service-eyebrow {
+	display: inline-block;
+	margin-bottom: 16px;
+	color: #ff9aa8;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.hero-service-content .hero-title {
+	max-width: 620px;
+}
+
+.hero-service-content .hero-text {
+	max-width: 540px;
+}
+
+.hero-wrapper.hero-1 .slider-controller-wrap {
+	z-index: 8;
+	background: transparent;
+}
+
+.hero-wrapper.hero-1 .slider-btn-wrap .icon-box .slick-arrow {
+	background: var(--white-color);
+}
+
+@media (max-width: 991px) {
+	.hero-service-slide > .container > .hero-service-layout {
+		min-height: 0;
+		row-gap: 8px;
+	}
+
+	.hero-services-slider .hero-thumb {
+		display: block;
+		height: clamp(190px, 55vw, 360px);
+	}
+
+	.hero-services-slider .hero-style1 {
+		padding: 24px 12px 72px;
+		text-align: left;
+	}
+
+	.hero-service-content .hero-text {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.hero-service-content .btn-group {
+		justify-content: flex-start;
+	}
+
+	.hero-wrapper.hero-1 .slider-controller-wrap {
+		display: none;
+	}
+}
+
+@media (max-width: 575px) {
+	.hero-service-slide > .container > .hero-service-layout {
+		row-gap: 0;
+	}
+
+	.hero-services-slider .hero-thumb {
+		height: clamp(180px, 62vw, 250px);
+	}
+
+	.hero-services-slider .hero-style1 {
+		padding: 20px 4px 72px;
+	}
+
+	.hero-service-eyebrow {
+		margin-bottom: 12px;
+		font-size: 11px;
+	}
+
+}
+
+/* --------------------------------------------------------------------------
+   Section spacing rhythm
+   -------------------------------------------------------------------------- */
+
+/* Section spacing uses existing .space / .space-top utilities via --section-space */
+
+/* --------------------------------------------------------------------------
+   About section
+   -------------------------------------------------------------------------- */
+
+.about-area-1 .about-img-1 > img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.about-area-1 .about-img-1 {
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+}
+
+.about-area-1 .about-counter-wrap {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Service cards & grids
+   -------------------------------------------------------------------------- */
+
+.service-area-1 .row > [class*="col-"] {
+	display: flex;
+}
+
+.service-area-1 .service-card {
+	width: 100%;
+}
+
+.service-area-1 .service-card_title,
+.service-area-1 .service-card_text {
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Why Choose Us
+   -------------------------------------------------------------------------- */
+
+.home-one-page .wcu-thumb1-1 {
+	height: clamp(480px, 42vw, 620px);
+	overflow: hidden;
+}
+
+.home-one-page .wcu-thumb1-1 img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+@media (max-width: 767px) {
+	.home-one-page .wcu-thumb1-1 {
+		height: clamp(360px, 100vw, 480px);
+	}
+}
+
+@media (max-width: 1199px) {
+	.wcu-card-wrap {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 767px) {
+	.wcu-card-wrap .wcu-card {
+		max-width: 100%;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   CTA section
+   -------------------------------------------------------------------------- */
+
+.cta-area-1 .cta-wrap-1 {
+	max-width: 100%;
+}
+
+.cta-area-1 .cta-thumb1-1 img {
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+	max-height: none;
+}
+
+/* --------------------------------------------------------------------------
+   Process section
+   -------------------------------------------------------------------------- */
+
+.process-area-1 .process-card {
+	height: 100%;
+}
+
+.process-area-1 .process-card-title,
+.process-area-1 .process-card-text {
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Blog carousel
+   -------------------------------------------------------------------------- */
+
+.blog-area-1 .blog-card img {
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+.blog-area-1 .slick-list {
+	overflow: hidden;
+}
+
+.blog-area-1 .blog-title {
+	word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.footer-layout1 .footer-top-1 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: clamp(16px, 3vw, 32px);
+}
+
+.footer-layout1 .subscribe-box {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.footer-layout1 .subscribe-box_text {
+	word-break: break-word;
+}
+
+.footer-layout1 .widget-area .row {
+	--bs-gutter-y: clamp(24px, 4vw, 40px);
+}
+
+@media (max-width: 991px) {
+	.footer-layout1 .footer-top-1 {
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: left;
+	}
+
+	.footer-layout1 .widget-area .row > [class*="col-"] {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 767px) {
+	.home-one-page > .about-area-1,
+	.home-one-page > .service-area-1,
+	.home-one-page > .cta-area-1,
+	.home-one-page > .text-center.overflow-hidden.shape-mockup-wrap,
+	.home-one-page > .process-area-1,
+	.home-one-page > .blog-area-1 {
+		padding-top: 20px;
+		padding-bottom: 20px;
+	}
+
+	.home-one-page .title-area {
+		margin-bottom: 20px;
+	}
+
+	.home-one-page .row.gy-50 {
+		--bs-gutter-y: 20px;
+	}
+
+	.home-one-page .about-area-1 .checklist {
+		margin-bottom: 20px;
+	}
+
+	.footer-layout1 .footer-top-1,
+	.footer-layout1 .widget-area,
+	.footer-layout1 .copyright-wrap .row {
+		text-align: center;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.footer-layout1 .footer-top-1 {
+		align-items: center;
+		gap: 6px;
+		padding-top: 16px;
+		padding-bottom: 6px;
+	}
+
+	.footer-layout1 .footer-top-1 .subscribe-box {
+		display: block;
+		flex: 0 1 auto;
+		min-width: 0;
+		margin-top: 0;
+	}
+
+	.footer-layout1 .widget-area {
+		padding: 12px 0 16px;
+	}
+
+	.footer-layout1 .widget-area .row {
+		--bs-gutter-y: 18px;
+	}
+
+	.footer-layout1 .footer-widget .widget_title {
+		margin-bottom: 18px;
+	}
+
+	.footer-layout1 .widget-about .about-text,
+	.footer-layout1 .widget-contact .contact-text,
+	.footer-layout1 .footer-widget .footer-text,
+	.footer-layout1 .footer-hours-text {
+		margin-bottom: 8px;
+		line-height: 1.5;
+	}
+
+	.footer-layout1 .footer-logo {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+	}
+
+	.footer-layout1 .widget-area .row > [class*="col-"] {
+		display: flex;
+		justify-content: center;
+	}
+
+	.footer-layout1 .footer-widget,
+	.footer-layout1 .widget-contact {
+		width: 100%;
+		max-width: 100%;
+		text-align: center;
+	}
+
+	.footer-layout1 .widget-contact .contact-text,
+	.footer-layout1 .widget-contact .footer-text,
+	.footer-layout1 .footer-widget .footer-text {
+		max-width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		text-align: center;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Contact page premium split
+   -------------------------------------------------------------------------- */
+
+.premium-split-layout {
+	min-height: 0;
+}
+
+.premium-split-media-frame {
+	padding-left: var(--container-inline-padding);
+	padding-right: var(--container-inline-padding);
+}
+
+.premium-split-form {
+	padding: clamp(28px, 5vw, 48px) var(--container-inline-padding);
+}
+
+.breadcumb-wrapper.breadcumb-compact .breadcumb-title {
+	font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Service popup
+   -------------------------------------------------------------------------- */
+
+.service-popup-overlay {
+	padding: clamp(12px, 3vw, 24px);
+}
+
+.service-popup-content {
+	width: min(680px, calc(100% - var(--container-inline-padding) * 2));
+}
+
+/* --------------------------------------------------------------------------
+   WhatsApp float — keep clear of screen edges
+   -------------------------------------------------------------------------- */
+
+.scroll-top {
+	right: clamp(12px, 3vw, 24px) !important;
+	bottom: clamp(86px, 12vw, 100px) !important;
+}
+
+.whatsapp-float {
+	right: clamp(12px, 3vw, 24px);
+	left: auto;
+	bottom: clamp(12px, 3vw, 24px);
+}
+
+/* --------------------------------------------------------------------------
+   Large desktop — generous side spacing
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+	:root {
+		--container-inline-padding: clamp(32px, 3vw, 56px);
+	}
+}
+
+@media (min-width: 1920px) {
+	.container {
+		max-width: 1440px;
+	}
+}
