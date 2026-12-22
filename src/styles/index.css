@@ -108,6 +108,10 @@
 	line-height: 1.5;
 }
 
+.footer-layout1 .widget-about .about-year {
+	display: none;
+}
+
 .mobile-menu-wrapper .mobile-logo {
 	gap: 12px;
 	padding: 12px 16px;
