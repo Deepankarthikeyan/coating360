@@ -37,7 +37,7 @@ export const siteContent = {
     headerLogo: "/agh-coating360-logo-pasted.png",
     footerLogo: "/agh-coating360-logo-white.png",
     logoWhite: "/agh-coating360-logo.png",
-    favicon: "/favicon-32.png?v=18",
+    favicon: "/favicon-shield.png?v=24",
     website: "www.aghcoating360.com",
   },
   images: {
