@@ -82,14 +82,6 @@ const Hero = () => {
           >
             <div className="container">
               <div className="row hero-service-layout">
-                <div className="col-lg-6 hero-service-image-column">
-                  <div
-                    className={`hero-thumb slideinleft ${isActive(index) ? "slider-animated" : ""}`}
-                    style={{ animationDelay: "0.2s" }}
-                  >
-                    <img src={slide.image} alt={slide.title} loading={index === 0 ? "eager" : "lazy"} />
-                  </div>
-                </div>
                 <div className="col-lg-6 hero-service-content-column">
                   <div className="hero-style1 hero-service-content">
                     <span className="hero-service-eyebrow">Our services that we provide</span>
@@ -113,6 +105,14 @@ const Hero = () => {
                         Explore Service <i className="ri-arrow-right-up-line"></i>
                       </a>
                     </div>
+                  </div>
+                </div>
+                <div className="col-lg-6 hero-service-image-column">
+                  <div
+                    className={`hero-thumb slideinright ${isActive(index) ? "slider-animated" : ""}`}
+                    style={{ animationDelay: "0.2s" }}
+                  >
+                    <img src={slide.image} alt={slide.title} loading={index === 0 ? "eager" : "lazy"} />
                   </div>
                 </div>
               </div>

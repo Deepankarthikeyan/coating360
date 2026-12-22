@@ -44,6 +44,9 @@ export default defineConfig({
     open: false,
     host: true,
     allowedHosts: ['.trycloudflare.com'],
+    watch: {
+      ignored: ['**/coating-images/**'],
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:3001',

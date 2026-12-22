@@ -41,7 +41,6 @@ const FooterTwo = () => {
                                 <div className="widget widget-about footer-widget">
                                     <h3 className="widget_title">About Company</h3>
                                     <p className="about-text">{brand.description}</p>
-                                    <h4 className="about-year">{brand.shortName}</h4>
                                 </div>
                             </div>
                             <div className="col-md-6 col-xl-auto">

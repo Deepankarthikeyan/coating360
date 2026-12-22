@@ -704,6 +704,27 @@ body.disable-scroll {
    -------------------------------------------------------------------------- */
 
 /* Section spacing uses existing .space / .space-top utilities via --section-space */
+.home-one-page > .about-area-1,
+.home-one-page > .service-area-1,
+.home-one-page > .cta-area-1,
+.home-one-page > .text-center.overflow-hidden.shape-mockup-wrap,
+.home-one-page > .process-area-1,
+.home-one-page > .blog-area-1 {
+	padding-top: var(--section-space);
+	padding-bottom: var(--section-space);
+}
+
+@media (max-width: 991px) {
+	.home-one-page > .about-area-1,
+	.home-one-page > .service-area-1,
+	.home-one-page > .cta-area-1,
+	.home-one-page > .text-center.overflow-hidden.shape-mockup-wrap,
+	.home-one-page > .process-area-1,
+	.home-one-page > .blog-area-1 {
+		padding-top: var(--section-space-mobile);
+		padding-bottom: var(--section-space-mobile);
+	}
+}
 
 /* --------------------------------------------------------------------------
    About section
@@ -845,6 +866,12 @@ body.disable-scroll {
 
 .footer-layout1 .subscribe-box_text {
 	word-break: break-word;
+}
+
+@media (min-width: 992px) {
+	.footer-layout1 .subscribe-box_text {
+		white-space: nowrap;
+	}
 }
 
 .footer-layout1 .widget-area .row {

@@ -20,7 +20,7 @@ const Process = () => {
     <>
       <section
         className="process-area-1 space-top bg-attachment process-bg-half shape-mockup-wrap background-image"
-        style={{ marginTop: '20px', backgroundImage: `url('${siteContent.images.processBackground}')` }}
+        style={{ backgroundImage: `url('${siteContent.images.processBackground}')` }}
         data-overlay="title"
         data-opacity="8"
       >

@@ -34,7 +34,7 @@ export const siteContent = {
     description:
       "Complete Solutions for Industrial and Marine Paints, Intumescent Fireproof Coatings, Industrial Flooring, Spray Equipment, Abrasives, Blasting Equipment, Industrial Application Services & Coating Inspection.",
     logo: "/agh-coating360-logo.png",
-    headerLogo: "/agh-coating360-logo.png",
+    headerLogo: "/agh-coating360-logo-pasted.png",
     footerLogo: "/agh-coating360-logo-white.png",
     logoWhite: "/agh-coating360-logo.png",
     favicon: "/favicon-32.png?v=18",
